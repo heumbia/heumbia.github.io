@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Politique de sécurité : aucun script ou style externe, aucune connexion sortante -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <title>Romaric Heumbia — Portfolio sécurisé</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="accueil">
+    <section class="profil">
+      <p class="prompt">romaric@portfolio:~$ whoami</p>
+      <h1>Romaric Heumbia Mbuetang</h1>
+      <p class="role">Étudiant en cybersécurité · UQAC · Saguenay, QC</p>
+      <p>Passionné de sécurité réseau, de détection d'intrusions et d'automatisation en Python.
+         Parcours international : mécatronique (Cameroun), intelligence artificielle (Chine), cybersécurité (Canada).</p>
+      <ul class="tags">
+        <li>Python</li><li>Linux</li><li>MITRE ATT&amp;CK</li><li>Sécurité réseau</li><li>HTML/CSS/JS</li>
+      </ul>
+      <p><a href="https://github.com/heumbia" target="_blank" rel="noopener noreferrer">→ Voir mes projets sur GitHub</a></p>
+    </section>
+
+    <section class="acces">
+      <p class="prompt">romaric@portfolio:~$ sudo ./ouvrir_cv</p>
+      <form id="form-acces" autocomplete="off">
+        <label for="code">Code d'accès fourni avec ma candidature :</label>
+        <input id="code" type="password" required minlength="8" spellcheck="false">
+        <button type="submit">Déchiffrer le CV</button>
+      </form>
+      <p id="statut" role="status" aria-live="polite"></p>
+      <details>
+        <summary>Comment ça marche ?</summary>
+        <p>Le CV est chiffré en <strong>AES-256-GCM</strong>. Votre code dérive la clé avec
+           <strong>PBKDF2-SHA256</strong> (600 000 itérations). Le déchiffrement se fait uniquement dans
+           votre navigateur : le CV en clair n'est jamais stocké sur le serveur.</p>
+      </details>
+    </section>
+  </main>
+
+  <div id="cv" hidden></div>
+
+  <script src="cv.enc.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
